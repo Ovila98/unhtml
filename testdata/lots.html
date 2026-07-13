@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meadowbrook Exchange — Lot Listings</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card-bg: #ffffff;
+    --ink: #23281f;
+    --muted: #6b7365;
+    --border: #e2e0d5;
+    --accent: #4b7a3f;
+    --accent-dark: #345a2c;
+    --amber: #b8873c;
+    --red: #a4463a;
+    --pill-bg: #eef2e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header.site {
+    background: var(--accent-dark);
+    color: #fff;
+    padding: 1.25rem 2rem;
+  }
+  header.site h1 { margin: 0; font-size: 1.4rem; letter-spacing: .02em; }
+  header.site p { margin: .25rem 0 0; color: #d8e6cf; font-size: .9rem; }
+  nav.site-nav {
+    background: var(--accent);
+    padding: .5rem 2rem;
+  }
+  nav.site-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  main { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  section.banner {
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+  section.banner .product { font-weight: 700; color: var(--accent-dark); }
+  h2.section-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .4rem;
+    margin: 2rem 0 1rem;
+  }
+  .lot-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  article.lot {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  article.lot header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: .5rem;
+  }
+  .product { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .batch-id {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .75rem;
+    color: var(--muted);
+    background: var(--pill-bg);
+    padding: .1rem .4rem;
+    border-radius: 4px;
+  }
+  .status-pill {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .status-pill[data-status="available"] { background: var(--accent); }
+  .status-pill[data-status="reserved"] { background: var(--amber); }
+  .status-pill[data-status="sold"] { background: var(--red); }
+  dl.facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .15rem .6rem;
+    font-size: .88rem;
+    margin: .75rem 0;
+  }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; }
+  .tags { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tags .tag {
+    background: var(--pill-bg);
+    color: var(--accent-dark);
+    font-size: .72rem;
+    padding: .15rem .5rem;
+    border-radius: 999px;
+  }
+  ol.history {
+    margin: .5rem 0;
+    padding-left: 1.1rem;
+    font-size: .82rem;
+    color: var(--muted);
+  }
+  ol.history .step-name { color: var(--ink); font-weight: 600; }
+  p.notes {
+    font-size: .82rem;
+    color: var(--muted);
+    background: var(--pill-bg);
+    border-radius: 6px;
+    padding: .5rem .6rem;
+    white-space: pre-wrap;
+  }
+  .gallery { display: flex; gap: .4rem; margin: .5rem 0; }
+  .gallery img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+  a.details {
+    display: inline-block;
+    margin-top: .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    text-decoration: none;
+  }
+  a.details:hover { text-decoration: underline; }
+  .certificate { display: none; }
+  footer.site {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 2rem 1rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>Meadowbrook Exchange</h1>
+  <p>Regional produce auction &mdash; live lot listings</p>
+</header>
+
+<nav class="site-nav">
+  <a href="/lots">Lots</a>
+  <a href="/farms">Farms</a>
+  <a href="/archive">Archive</a>
+  <a href="/about">About</a>
+</nav>
+
+<main>
+
+  <!-- Distractor content: shares class names with lot fields but sits outside .lot scope on purpose -->
+  <section class="banner" id="featured-banner" data-slot="hero">
+    <span class="product">This Week's Feature: Late-Season Comice Pears</span>
+    <p>Scoped selectors should never pick this up when resolving an individual lot.</p>
+  </section>
+
+  <h2 class="section-title">Active Lots</h2>
+
+  <section class="lot-list" id="active-lots" data-lot-count="5">
+
+    <article class="lot" id="lot-1001" data-lot-id="1001" data-status="available" data-category="fruit">
+      <header>
+        <h3 class="product">Golden Delicious Apples</h3>
+        <span class="batch-id">B-2024-1001</span>
+      </header>
+      <span class="status-pill" data-status="available">Available</span>
+      <dl class="facts">
+        <dt>Owner</dt><dd class="owner">Verger de la Colline</dd>
+        <dt>Quantity (kg)</dt><dd class="qty">480</dd>
+        <dt>Price (€/kg)</dt><dd class="price">2.35</dd>
+        <dt>Organic</dt><dd class="organic">yes</dd>
+        <dt>Verified</dt><dd class="verified">oui</dd>
+        <dt>Discount (%)</dt><dd class="discount">15</dd>
+        <dt>Created</dt><dd class="created" data-iso="2024-09-12T08:30:00Z">12/09/2024 08:30</dd>
+        <dt>Updated</dt><dd class="updated">2024-09-14T17:05:00Z</dd>
+      </dl>
+      <div class="location">
+        <span class="street">Route de la Vallée 12</span>
+        <span class="city">Annecy</span>
+        <span class="region">Haute-Savoie</span>
+      </div>
+      <ul class="tags">
+        <li class="tag">bio</li>
+        <li class="tag">local</li>
+        <li class="tag">AOP</li>
+      </ul>
+      <ol class="history">
+        <li class="step"><span class="step-name">Picked</span> — <span class="step-date">2024-09-10</span></li>
+        <li class="step"><span class="step-name">Graded</span> — <span class="step-date">2024-09-11</span></li>
+        <li class="step"><span class="step-name">Listed</span> — <span class="step-date">2024-09-12</span></li>
+      </ol>
+      <p class="notes">   Picked slightly early ahead of forecast rain.
+        Storage kept at 4&deg;C since intake.   </p>
+      <div class="gallery">
+        <img src="/img/1001-a.jpg" alt="Crate of apples">
+        <img src="/img/1001-b.jpg" alt="Close-up of apples">
+      </div>
+      <span class="certificate" data-cert-id="CERT-99201">organic-eu-2024</span>
+      <a class="details" href="/lots/1001">View lot details</a>
+    </article>
+
+    <article class="lot" id="lot-1002" data-lot-id="1002" data-status="reserved" data-category="vegetable">
+      <header>
+        <h3 class="product">Charlotte Potatoes</h3>
+        <span class="batch-id">B-2024-1002</span>
+      </header>
+      <span class="status-pill" data-status="reserved">Reserved</span>
+      <dl class="facts">
+        <dt>Quantity (kg)</dt><dd class="qty">1200</dd>
+        <dt>Price (€/kg)</dt><dd class="price">0.89</dd>
+        <dt>Organic</dt><dd class="organic">n</dd>
+        <dt>Verified</dt><dd class="verified">non</dd>
+        <dt>Created</dt><dd class="created" data-iso="2024-09-08T06:15:00Z">08/09/2024 06:15</dd>
+        <dt>Updated</dt><dd class="updated">2024-09-13T11:40:00Z</dd>
+        <!-- remark rendered but left blank: exercises opt:"empty=..." -->
+        <dt>Remark</dt><dd class="remark"></dd>
+      </dl>
+      <!-- owner intentionally omitted: exercises opt:"default=..." -->
+      <div class="location">
+        <span class="street">Chemin des Terres Basses 4</span>
+        <span class="city">Chinon</span>
+        <span class="region">Indre-et-Loire</span>
+      </div>
+      <ul class="tags">
+        <li class="tag">maincrop</li>
+        <li class="tag">washed</li>
+      </ul>
+      <ol class="history">
+        <li class="step"><span class="step-name">Picked</span> — <span class="step-date">2024-09-05</span></li>
+        <li class="step"><span class="step-name">Listed</span> — <span class="step-date">2024-09-08</span></li>
+      </ol>
+      <p class="notes">Standard storage. No irregularities reported.</p>
+      <div class="gallery">
+        <img src="/img/1002-a.jpg" alt="Sack of potatoes">
+      </div>
+      <span class="certificate" data-cert-id="CERT-99202">conventional-2024</span>
+      <a class="details" href="/lots/1002">View lot details</a>
+    </article>
+
+    <article class="lot" id="lot-1003" data-lot-id="1003" data-status="available" data-category="fruit">
+      <header>
+        <h3 class="product">Muscat Grapes</h3>
+        <span class="batch-id">B-2024-1003</span>
+      </header>
+      <span class="status-pill" data-status="available">Available</span>
+      <dl class="facts">
+        <dt>Owner</dt><dd class="owner">Domaine Faucher</dd>
+        <!-- quantity deliberately malformed: exercises opt:"ignore" on conversion failure -->
+        <dt>Quantity (kg)</dt><dd class="qty">N/A</dd>
+        <dt>Price (€/kg)</dt><dd class="price">4.10</dd>
+        <dt>Organic</dt><dd class="organic">1</dd>
+        <dt>Verified</dt><dd class="verified">oui</dd>
+        <dt>Discount (%)</dt><dd class="discount">5</dd>
+        <dt>Created</dt><dd class="created" data-iso="2024-09-01T09:00:00Z">01/09/2024 09:00</dd>
+        <dt>Updated</dt><dd class="updated">2024-09-11T08:20:00Z</dd>
+      </dl>
+      <div class="location">
+        <span class="street">Route des Coteaux 7</span>
+        <span class="city">Beaumes-de-Venise</span>
+        <span class="region">Vaucluse</span>
+      </div>
+      <ul class="tags">
+        <li class="tag">table-grape</li>
+      </ul>
+      <ol class="history">
+        <li class="step"><span class="step-name">Picked</span> — <span class="step-date">2024-08-30</span></li>
+      </ol>
+      <!-- notes deliberately padded with irregular whitespace/newlines: exercises opt:"raw" -->
+      <p class="notes">
+        Hand-picked
+
+        clusters,     minimal handling between crates.
+      </p>
+      <div class="gallery"></div>
+      <span class="certificate" data-cert-id="CERT-99203">organic-eu-2024</span>
+      <a class="details" href="/lots/1003">View lot details</a>
+    </article>
+
+    <article class="lot" id="lot-1004" data-lot-id="1004" data-status="sold" data-category="vegetable">
+      <header>
+        <h3 class="product">Heirloom Tomatoes</h3>
+        <span class="batch-id">B-2024-1004</span>
+      </header>
+      <span class="status-pill" data-status="sold">Sold</span>
+      <dl class="facts">
+        <dt>Owner</dt><dd class="owner">Ferme du Pré Rond</dd>
+        <dt>Quantity (kg)</dt><dd class="qty">65</dd>
+        <dt>Price (€/kg)</dt><dd class="price">3.75</dd>
+        <dt>Organic</dt><dd class="organic">off</dd>
+        <dt>Verified</dt><dd class="verified">non</dd>
+        <!-- discount intentionally absent: exercises pointer-field not-found (nil) -->
+        <dt>Created</dt><dd class="created" data-iso="2024-08-20T07:45:00Z">20/08/2024 07:45</dd>
+        <dt>Updated</dt><dd class="updated">2024-08-25T10:00:00Z</dd>
+      </dl>
+      <div class="location">
+        <span class="street">Impasse des Serres 2</span>
+        <span class="city">Carpentras</span>
+        <span class="region">Vaucluse</span>
+      </div>
+      <!-- tags intentionally empty: exercises zero-match slice -->
+      <ul class="tags"></ul>
+      <ol class="history">
+        <li class="step"><span class="step-name">Picked</span> — <span class="step-date">2024-08-18</span></li>
+        <li class="step"><span class="step-name">Graded</span> — <span class="step-date">2024-08-19</span></li>
+        <li class="step"><span class="step-name">Listed</span> — <span class="step-date">2024-08-20</span></li>
+        <li class="step"><span class="step-name">Sold</span> — <span class="step-date">2024-08-25</span></li>
+      </ol>
+      <p class="notes">Sold to a regional distributor ahead of schedule.</p>
+      <div class="gallery">
+        <img src="/img/1004-a.jpg" alt="Crate of tomatoes">
+        <img src="/img/1004-b.jpg" alt="Tomatoes close-up">
+        <img src="/img/1004-c.jpg" alt="Pallet loading">
+      </div>
+      <span class="certificate" data-cert-id="CERT-99204">conventional-2024</span>
+      <a class="details" href="/lots/1004">View lot details</a>
+    </article>
+
+    <article class="lot" id="lot-1005" data-lot-id="1005" data-status="available" data-category="grain">
+      <header>
+        <h3 class="product">Heritage Durum Wheat</h3>
+        <span class="batch-id">B-2024-1005</span>
+      </header>
+      <span class="status-pill" data-status="available">Available</span>
+      <dl class="facts">
+        <dt>Owner</dt><dd class="owner">Coopérative des Plateaux</dd>
+        <dt>Quantity (kg)</dt><dd class="qty">5400</dd>
+        <dt>Price (€/kg)</dt><dd class="price">0.52</dd>
+        <dt>Organic</dt><dd class="organic">On</dd>
+        <dt>Verified</dt><dd class="verified">oui</dd>
+        <dt>Discount (%)</dt><dd class="discount">8</dd>
+        <dt>Created</dt><dd class="created" data-iso="2024-07-28T05:00:00Z">28/07/2024 05:00</dd>
+        <dt>Updated</dt><dd class="updated">2024-09-02T09:15:00Z</dd>
+      </dl>
+      <div class="location">
+        <span class="street">Route du Plateau 1</span>
+        <span class="city">Valensole</span>
+        <span class="region">Alpes-de-Haute-Provence</span>
+      </div>
+      <ul class="tags">
+        <li class="tag">bio</li>
+        <li class="tag">heritage</li>
+        <li class="tag">stone-ground</li>
+      </ul>
+      <ol class="history">
+        <li class="step"><span class="step-name">Picked</span> — <span class="step-date">2024-07-20</span></li>
+        <li class="step"><span class="step-name">Dried</span> — <span class="step-date">2024-07-25</span></li>
+        <li class="step"><span class="step-name">Milled</span> — <span class="step-date">2024-07-27</span></li>
+        <li class="step"><span class="step-name">Listed</span> — <span class="step-date">2024-07-28</span></li>
+      </ol>
+      <p class="notes">Full traceability chain available on request.</p>
+      <div class="gallery">
+        <img src="/img/1005-a.jpg" alt="Sacks of wheat">
+      </div>
+      <span class="certificate" data-cert-id="CERT-99205">organic-eu-2024</span>
+      <a class="details" href="/lots/1005">View lot details</a>
+    </article>
+
+  </section>
+
+  <h2 class="section-title">Archived Lots</h2>
+  <!-- intentionally empty: exercises zero-match slice at the collection level -->
+  <section class="lot-list" id="archived-lots" data-lot-count="0"></section>
+
+</main>
+
+<footer class="site">
+  <p>Meadowbrook Exchange — internal test fixture, not a real marketplace.</p>
+</footer>
+
+</body>
+</html>
