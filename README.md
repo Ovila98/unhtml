@@ -1,6 +1,7 @@
 # unhtml
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/Ovila98/unhtml.svg)](https://pkg.go.dev/github.com/Ovila98/unhtml)
+[![CI](https://github.com/Ovila98/unhtml/actions/workflows/ci.yml/badge.svg)](https://github.com/Ovila98/unhtml/actions/workflows/ci.yml)
 
 > **Note:** this project was largely built through AI-assisted ("vibe
 > coding") sessions. Every change was reviewed, tested, and understood by a
